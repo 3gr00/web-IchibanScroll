@@ -1,0 +1,102 @@
+/* RESET GLOBAL: Aplica a todos los elementos, antes y después de ellos */
+*, *::before, *::after {
+  box-sizing: border-box; /* Incluye el padding y borde en el ancho total, evitando que los elementos "crezcan" inesperadamente */
+}
+
+/* BODY: Estilos base del cuerpo de la web */
+body {
+  margin: 0; /* Elimina el margen por defecto del navegador para que el contenido llegue al borde */
+}
+
+/* SELECTOR GENERAL DE IMAGEN: Nota: Este selector es muy agresivo, afecta a TODAS las imágenes */
+img {
+  width: 100vw;       /* Ocupa el 100% del ancho de la ventana */
+  height: 100dvh;      /* Ocupa el 100% del alto dinámico de la ventana (útil en móviles) */
+  object-fit: cover;   /* Escala la imagen para cubrir el área sin deformarse (recorta si es necesario) */
+  position: fixed;     /* La imagen se queda pegada a la pantalla aunque hagas scroll */
+}
+
+/* MAIN: El contenedor que define el largo del scroll */
+main {
+  height: 400vh;       /* Define que la página sea 4 veces más alta que la pantalla para poder scrollear */
+  position: relative;  /* Permite que elementos hijos con 'absolute' se posicionen respecto a este contenedor */
+}
+
+/* .MOTO-FRAME: Clase específica para la secuencia de imágenes de la moto */
+.moto-frame {
+  position: fixed;     /* Mantiene la moto siempre a la vista mientras cambian los frames */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;   /* Asegura que la moto llene la pantalla */
+  z-index: 0;          /* Capa base, por detrás del texto y el header */
+}
+
+/* HEADER: El círculo con gradiente en la parte superior */
+header {
+  background: linear-gradient(40deg, #be7c00, #aa0000 40%); /* Gradiente de naranja a rojo */
+  width: 500px;        /* Ancho fijo del círculo */
+  height: 500px;       /* Alto fijo del círculo */
+  border-radius: 1000px; /* Lo convierte en un círculo perfecto */
+  position: absolute;  /* Se posiciona respecto al 'main' */
+  top: 0;
+  left: 50%;           /* Lo centra horizontalmente... */
+  transform: translateX(-50%); /* ...junto con este ajuste para un centrado perfecto */
+  z-index: 10;         /* Por encima de la moto */
+  margin-top: -350px;  /* Lo desplaza hacia arriba para que solo se vea la parte inferior del círculo */
+  display: flex;       /* Activa flexbox para alinear el logo */
+  justify-content: center; /* Centra el logo horizontalmente */
+  align-items: flex-end;   /* Empuja el logo hacia la parte inferior del círculo */
+
+  animation: slideInDown 1s ease-out; /* Aplica la animación de entrada al cargar la página */
+
+  /* Estilos para el logo dentro del header */
+  img {
+    width: 300px;      /* Tamaño del logo */
+    margin: 0 auto;
+    height: auto;      /* Mantiene la proporción */
+    margin-bottom: 65px; /* Lo separa un poco del borde inferior del círculo */
+  }
+}
+
+/* KEYFRAMES: La definición de la animación de entrada */
+@keyframes slideInDown {
+  from {
+    transform: translate3d(-50%, -100%, 0); /* Empieza fuera de pantalla por arriba */
+    opacity: 0; /* Invisible */
+  }
+  to {
+    transform: translate3d(-50%, 0, 0); /* Termina en su posición original */
+    opacity: 1; /* Totalmente visible */
+  }
+}
+
+/* INFO-CONTAINER: El bloque de texto informativo que animamos con GSAP */
+.info-container {
+  position: fixed;     /* Se queda pegado a la pantalla durante el scroll */
+  top: 50%;            /* Centrado verticalmente */
+  left: 10%;           /* Margen del 10% desde la izquierda */
+  transform: translateY(-50%); /* Ajuste fino para centrado vertical perfecto */
+  z-index: 20;         /* La capa más alta de todas */
+  color: white;        /* Texto en blanco */
+  text-align: left;    /* Alineado a la izquierda */
+  font-family: 'Inter', sans-serif;
+  max-width: 400px;    /* Evita que el texto sea demasiado ancho */
+  pointer-events: none; /* Permite que el ratón "atraviese" el texto y detecte el scroll detrás */
+}
+
+/* Estilos para el título (H2) */
+.info-container h2 {
+  font-size: 3.5rem;   /* Tamaño de fuente grande */
+  margin: 0;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra para que se lea bien sobre la moto */
+  line-height: 1;      /* Espaciado entre líneas compacto */
+}
+
+/* Estilos para el párrafo (P) */
+.info-container p {
+  font-size: 1.2rem;   /* Tamaño de fuente medio */
+  color: #be7c00;      /* Color naranja/dorado para resaltar */
+  font-weight: bold;   /* Texto en negrita */
+}
